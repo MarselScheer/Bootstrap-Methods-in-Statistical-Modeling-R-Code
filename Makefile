@@ -5,28 +5,19 @@ IMAGE := book_2nd_edition
 TAG := 20260617
 CONTAINER := book
 
-define ask_confirm
-    @read -p "Do you want to continue? [y/N] " answer
-    if [ "$$answer" = "y" ]; then
-        echo "Continuing..."
-    else
-        echo "Aborted!"
-        exit 1
-    fi
-endef
-
 generate:
 	@echo -------------------- $@ $$(date) --------------------
 	echo -e "\033[1;33m"
-	echo "Executing the code will require docker to be installed and will pull the docker image"
+	echo "Generate the results from Chapter $(chapter)."
+	echo "Plots will be stored in src/Rplots.pdf."
+	echo "Other output will appear here in the terminal."
 	echo
-	echo "     marselscheer/book_2nd_edition:20260617"
-	echo
-	echo "to execute the code for Chapter $(chapter)."
+	echo "Generation will start in 15 sec."
 	echo -e "\033[0m"
-	$(ask_confirm)
-	docker run --rm \
+	sleep 15
+	sudo docker run --rm \
 	 -v $(PWD):/rcode \
 	 -w /rcode/src \
 	 marselscheer/book_2nd_edition:20260617 Rscript chapter_$(chapter).r
+
 
